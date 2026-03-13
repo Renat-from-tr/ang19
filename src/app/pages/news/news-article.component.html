@@ -1,0 +1,29 @@
+@if (notFound) {
+  <section class="article-page">
+    <p class="not-found">Статья не найдена.</p>
+    <button class="btn-back" (click)="goBack()">← К списку новостей</button>
+  </section>
+} @else if (article) {
+  <section class="article-page">
+    <button class="btn-back" (click)="goBack()">← К списку новостей</button>
+
+    <article class="article-full">
+      <header class="article-full__header">
+        <h1>{{ article.title }}</h1>
+        <time class="article-full__date">{{ article.date }}</time>
+      </header>
+
+      <p class="article-full__excerpt">{{ article.excerpt }}</p>
+
+      <div class="article-full__body">
+        @for (paragraph of article.body.split('\n'); track $index) {
+          @if (paragraph.trim()) {
+            <p>{{ paragraph.trim() }}</p>
+          }
+        }
+      </div>
+    </article>
+
+    <p class="server-time">Страница сгенерирована: <code>{{ serverTime }}</code></p>
+  </section>
+}

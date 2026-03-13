@@ -1,0 +1,15 @@
+<section class="news">
+  <h1>Новости</h1>
+
+  <app-cache-info mode="isr" [serverTime]="serverTime" [revalidate]="30" />
+
+  @for (article of articles; track article.id) {
+    <article class="article">
+      <h2>
+        <a [routerLink]="[article.id]">{{ article.title }}</a>
+      </h2>
+      <p>{{ article.excerpt }}</p>
+      <time class="article__date">{{ article.date }}</time>
+    </article>
+  }
+</section>

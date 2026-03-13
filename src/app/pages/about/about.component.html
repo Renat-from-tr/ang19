@@ -1,0 +1,37 @@
+<section class="page">
+  <h1>О проекте</h1>
+
+  <app-cache-info mode="permanent" [serverTime]="serverTime" />
+
+  <div class="content">
+    <h2>Angular 19 ISR Demo</h2>
+    <p>
+      Демонстрационный проект, показывающий различные стратегии кеширования
+      с использованием <strong>&#64;rx-angular/isr</strong> на базе Angular 19 + Express.
+    </p>
+
+    <h3>Технологии</h3>
+    <ul class="tech-list">
+      <li><strong>Angular 19</strong> — standalone components, lazy loading</li>
+      <li><strong>esbuild / Vite</strong> — быстрая сборка и dev-сервер</li>
+      <li><strong>SCSS</strong> — компонентные и глобальные стили</li>
+      <li><strong>SSR</strong> — рендеринг на сервере через CommonEngine</li>
+      <li><strong>ISR</strong> — stale-while-revalidate через &#64;rx-angular/isr</li>
+      <li><strong>FileSystemCacheHandler</strong> — HTML-кеш сохраняется на диске</li>
+    </ul>
+
+    <h3>Стратегии кеша в проекте</h3>
+    <table class="cache-table">
+      <thead>
+        <tr><th>Страница</th><th>revalidate</th><th>Стратегия</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>/</td><td>20 с</td><td>ISR stale-while-revalidate</td></tr>
+        <tr><td>/news</td><td>30 с</td><td>ISR stale-while-revalidate</td></tr>
+        <tr><td>/products</td><td>120 с</td><td>ISR stale-while-revalidate</td></tr>
+        <tr><td>/about</td><td>0</td><td>Permanent cache</td></tr>
+        <tr><td>/dashboard</td><td>null</td><td>SSR без кеша</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

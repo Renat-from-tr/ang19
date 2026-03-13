@@ -1,0 +1,45 @@
+@mixin badge-colors($border, $bg, $label-color) {
+  border-left-color: $border;
+  background: $bg;
+
+  .badge__label {
+    color: $label-color;
+  }
+}
+
+.badge {
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  padding: 0.875rem 1.25rem;
+  margin-bottom: 1.75rem;
+
+  &__label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+  }
+
+  &__desc {
+    margin: 0 0 0.35rem;
+    font-size: 0.875rem;
+    color: #424242;
+    line-height: 1.55;
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 0.78rem;
+    color: #757575;
+
+    code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+  }
+
+  &--ssr       { @include badge-colors(#ef6c00, #fff3e0, #e65100); }
+  &--isr       { @include badge-colors(#2e7d32, #e8f5e9, #1b5e20); }
+  &--permanent { @include badge-colors(#1565c0, #e3f2fd, #0d47a1); }
+}

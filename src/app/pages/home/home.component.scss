@@ -1,0 +1,76 @@
+@use 'sass:color';
+
+$primary: #1976d2;
+$accent: #43a047;
+$text: #212121;
+$muted: #757575;
+$border: #e0e0e0;
+
+.home {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  h1 {
+    font-size: 2rem;
+    color: $text;
+    margin-bottom: 0.75rem;
+  }
+
+  .lead {
+    font-size: 1.1rem;
+    color: $muted;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .feature {
+    border: 1px solid $border;
+    border-radius: 8px;
+    padding: 1.25rem;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    &__icon {
+      font-size: 1.75rem;
+    }
+
+    h3 {
+      margin: 0.5rem 0 0.4rem;
+      font-size: 1rem;
+      color: $text;
+    }
+
+    p {
+      font-size: 0.875rem;
+      color: $muted;
+      line-height: 1.5;
+      margin: 0;
+    }
+  }
+
+  .btn {
+    display: inline-block;
+    background: $primary;
+    color: #fff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+
+    &:hover {
+      background: color.adjust($primary, $lightness: -10%);
+    }
+  }
+}

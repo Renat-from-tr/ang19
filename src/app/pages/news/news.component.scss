@@ -1,0 +1,84 @@
+@use 'sass:color';
+
+$accent: #2e7d32;
+$accent-bg: #e8f5e9;
+$text: #212121;
+$muted: #757575;
+$border: #e0e0e0;
+
+.news {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  h1 {
+    font-size: 2rem;
+    color: $text;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.isr-badge {
+  background: $accent-bg;
+  border-left: 4px solid $accent;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+
+  &__label {
+    display: block;
+    font-weight: 700;
+    font-size: 1rem;
+    color: $accent;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    margin: 0.35rem 0;
+    font-size: 0.9rem;
+    color: color.adjust($accent-bg, $lightness: -60%);
+    line-height: 1.5;
+  }
+
+  &__meta {
+    font-size: 0.8rem !important;
+    color: $muted !important;
+  }
+
+  code {
+    background: rgba(0, 0, 0, 0.06);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    font-size: 0.85em;
+  }
+}
+
+.article {
+  border: 1px solid $border;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  h2 {
+    font-size: 1.15rem;
+    color: $text;
+    margin: 0 0 0.5rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: $muted;
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+  }
+
+  &__date {
+    font-size: 0.8rem;
+    color: color.adjust($muted, $lightness: 15%);
+  }
+}

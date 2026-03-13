@@ -1,0 +1,26 @@
+<section class="page">
+  <h1>Dashboard</h1>
+
+  <app-cache-info mode="ssr" [serverTime]="serverTime" />
+
+  <div class="stats-grid">
+    @for (s of stats; track s.label) {
+      <div class="stat-card">
+        <span class="stat-card__value">{{ s.value }}</span>
+        <span class="stat-card__label">{{ s.label }}</span>
+      </div>
+    }
+  </div>
+
+  <div class="info-box">
+    <h3>Почему SSR без кеша?</h3>
+    <p>
+      Dashboard отображает актуальные данные, которые меняются при каждом
+      запросе (например, статистика из базы данных). Кеширование здесь недопустимо,
+      поэтому <code>revalidate: null</code> отключает ISR полностью.
+    </p>
+    <p>
+      Время генерации выше обновляется при каждом обновлении страницы.
+    </p>
+  </div>
+</section>

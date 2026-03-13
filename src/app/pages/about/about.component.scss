@@ -1,0 +1,61 @@
+@use 'sass:color';
+
+$border: #e0e0e0;
+$text: #212121;
+$muted: #757575;
+
+.page {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+
+  h1 {
+    font-size: 2rem;
+    color: $text;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.content {
+  h2 { font-size: 1.3rem; margin: 0 0 0.5rem; }
+  h3 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; color: $text; }
+
+  p {
+    font-size: 0.9rem;
+    color: $muted;
+    line-height: 1.6;
+    margin: 0 0 0.75rem;
+  }
+}
+
+.tech-list {
+  padding-left: 1.25rem;
+  margin: 0;
+  li {
+    font-size: 0.9rem;
+    color: $muted;
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+  }
+}
+
+.cache-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+
+  th, td {
+    border: 1px solid $border;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+
+  th {
+    background: #f5f5f5;
+    font-weight: 600;
+    color: $text;
+  }
+
+  td { color: $muted; }
+}

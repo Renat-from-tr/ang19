@@ -1,0 +1,14 @@
+<header class="app-header">
+  <nav class="app-nav">
+    <span class="app-nav__brand">Angular 19 Demo</span>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Главная <span class="tag tag--isr">ISR 20с</span></a>
+    <a routerLink="/news" routerLinkActive="active">Новости <span class="tag tag--isr">ISR 30с</span></a>
+    <a routerLink="/products" routerLinkActive="active">Товары <span class="tag tag--isr">ISR 120с</span></a>
+    <a routerLink="/about" routerLinkActive="active">О проекте <span class="tag tag--permanent">∞ кеш</span></a>
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard <span class="tag tag--ssr">SSR</span></a>
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

@@ -1,0 +1,41 @@
+<section class="home">
+  <h1>Angular 19 + SSR + ISR</h1>
+
+  <app-cache-info mode="isr" [serverTime]="serverTime" [revalidate]="20" />
+
+  <p class="lead">
+    Демонстрационный проект на Angular&nbsp;19 со стилями SCSS, сборщиком <strong>esbuild&nbsp;/ Vite</strong>,
+    поддержкой <strong>Server-Side Rendering</strong> и <strong>Incremental Static Regeneration</strong>.
+  </p>
+
+  <div class="features">
+    <div class="feature">
+      <span class="feature__icon">⚡</span>
+      <h3>esbuild / Vite</h3>
+      <p>Быстрая production-сборка с esbuild и мгновенный dev-сервер на базе Vite.</p>
+    </div>
+
+    <div class="feature">
+      <span class="feature__icon">🖥</span>
+      <h3>SSR</h3>
+      <p>Server-Side Rendering через Angular Universal + Express для быстрой первой загрузки и улучшенного SEO.</p>
+    </div>
+
+    <div class="feature">
+      <span class="feature__icon">♻️</span>
+      <h3>ISR</h3>
+      <p>
+        Incremental Static Regeneration — страница кешируется после первого запроса
+        и перегенерируется в фоне каждые&nbsp;60&nbsp;секунд.
+      </p>
+    </div>
+
+    <div class="feature">
+      <span class="feature__icon">🎨</span>
+      <h3>SCSS</h3>
+      <p>Стили написаны на SCSS с переменными, вложенностью и миксинами.</p>
+    </div>
+  </div>
+
+  <a routerLink="/news" class="btn">Перейти к новостям (ISR) →</a>
+</section>
