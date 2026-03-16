@@ -1,7 +1,7 @@
 <section class="page">
   <h1>Товары</h1>
 
-  <app-cache-info mode="isr" [serverTime]="serverTime" [revalidate]="120" />
+  <app-cache-info mode="prerender" [serverTime]="serverTime" />
 
   <div class="products-grid">
     @for (p of products; track p.id) {

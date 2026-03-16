@@ -1,11 +1,13 @@
 <section class="home">
-  <h1>Angular 19 + SSR + ISR</h1>
+  <h1>Angular 19 + SSR + Prerender</h1>
 
-  <app-cache-info mode="isr" [serverTime]="serverTime" [revalidate]="20" />
+  <app-cache-info mode="prerender" [serverTime]="serverTime" />
+
+  <app-home-mobile-banner *ngIf="isMobile" />
 
   <p class="lead">
     Демонстрационный проект на Angular&nbsp;19 со стилями SCSS, сборщиком <strong>esbuild&nbsp;/ Vite</strong>,
-    поддержкой <strong>Server-Side Rendering</strong> и <strong>Incremental Static Regeneration</strong>.
+    поддержкой <strong>Server-Side Rendering</strong> и <strong>Prerendering</strong>.
   </p>
 
   <div class="features">
@@ -23,10 +25,9 @@
 
     <div class="feature">
       <span class="feature__icon">♻️</span>
-      <h3>ISR</h3>
+      <h3>Prerendering</h3>
       <p>
-        Incremental Static Regeneration — страница кешируется после первого запроса
-        и перегенерируется в фоне каждые&nbsp;60&nbsp;секунд.
+        Статическая генерация страниц во время сборки для быстрой загрузки и SEO.
       </p>
     </div>
 
@@ -37,5 +38,5 @@
     </div>
   </div>
 
-  <a routerLink="/news" class="btn">Перейти к новостям (ISR) →</a>
+  <a routerLink="/news" class="btn">Перейти к новостям (Prerender) →</a>
 </section>

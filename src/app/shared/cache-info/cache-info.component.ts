@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 
-export type CacheMode = 'ssr' | 'isr' | 'permanent';
+export type CacheMode = 'ssr' | 'isr' | 'permanent' | 'prerender';
 
 @Component({
   selector: 'app-cache-info',
@@ -19,6 +19,7 @@ export class CacheInfoComponent {
       case 'ssr':       return '🔄 SSR — без кеша';
       case 'isr':       return '♻️ ISR — stale-while-revalidate';
       case 'permanent': return '🔒 Permanent cache — только ручная инвалидация';
+      case 'prerender': return '📄 Prerender — статическая генерация';
     }
   }
 
@@ -30,6 +31,8 @@ export class CacheInfoComponent {
         return `Кеш актуален ${this.revalidate} с. После истечения при следующем запросе кеш отдаётся немедленно (STALE), а перегенерация выполняется в фоне (backgroundRevalidation: true).`;
       case 'permanent':
         return 'Страница кешируется навсегда (revalidate: 0). Обновить можно только через POST /api/invalidate-isr.';
+      case 'prerender':
+        return 'Страница сгенерирована статически во время сборки и обслуживается как статический файл.';
     }
   }
 

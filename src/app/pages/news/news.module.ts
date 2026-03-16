@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { RouteISRConfig } from '@rx-angular/isr/models';
+
 
 import { NewsShellComponent } from './news-shell.component';
 import { NewsComponent } from './news.component';
@@ -15,7 +15,6 @@ const routes: Routes = [
       {
         path: '',
         component: NewsComponent,
-        data: { revalidate: 30 } satisfies RouteISRConfig,
       },
       {
         path: ':id',

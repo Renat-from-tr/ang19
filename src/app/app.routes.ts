@@ -1,10 +1,8 @@
 import { Routes } from '@angular/router';
-import { RouteISRConfig } from '@rx-angular/isr/models';
 
 export const routes: Routes = [
   {
     path: '',
-    data: { revalidate: 20 } satisfies RouteISRConfig,
     loadChildren: () =>
       import('./pages/home/home.module').then((m) => m.HomeModule),
   },
