@@ -1,0 +1,3 @@
+{
+  "angularSchematics.packageName": ["@ingos/core", "@angular/core"],
+}

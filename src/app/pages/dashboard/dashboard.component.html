@@ -1,26 +1,155 @@
 <section class="page">
-  <h1>Dashboard</h1>
+  <h1>Dashboard — примеры структурных директив</h1>
 
   <app-cache-info mode="prerender" [serverTime]="serverTime" />
 
-  <div class="stats-grid">
-    @for (s of stats; track s.label) {
-      <div class="stat-card">
+  <!-- ==================== *ngIf ==================== -->
+  <div class="demo-section">
+    <h2>*ngIf</h2>
+
+    <!-- базовый *ngIf -->
+    <div *ngIf="isLoggedIn" class="alert alert--success">
+      Пользователь авторизован
+    </div>
+
+    <!-- *ngIf с else-шаблоном -->
+    <div *ngIf="isLoggedIn; else guestBlock" class="alert alert--info">
+      Добро пожаловать в систему!
+    </div>
+    <ng-template #guestBlock>
+      <div class="alert alert--warning">Вы не авторизованы. Пожалуйста, войдите.</div>
+    </ng-template>
+
+    <!-- *ngIf с then/else -->
+    <ng-container *ngIf="hasWarning; then warningTpl; else okTpl"></ng-container>
+    <ng-template #warningTpl>
+      <div class="alert alert--warning">Внимание: обнаружены проблемы!</div>
+    </ng-template>
+    <ng-template #okTpl>
+      <div class="alert alert--success">Всё в порядке</div>
+    </ng-template>
+
+    <!-- *ngIf с as (сохранение результата) -->
+    <div *ngIf="userProfile as profile" class="card">
+      <strong>{{ profile.name }}</strong> — {{ profile.email }}
+    </div>
+
+    <!-- *ngIf null-объект → показывает else -->
+    <div *ngIf="emptyProfile as ep; else noProfile" class="card">
+      {{ ep.name }}
+    </div>
+    <ng-template #noProfile>
+      <div class="alert alert--warning">Профиль не загружен</div>
+    </ng-template>
+
+    <div class="controls">
+      <button (click)="toggleLogin()">Переключить isLoggedIn</button>
+      <button (click)="toggleWarning()">Переключить hasWarning</button>
+    </div>
+  </div>
+
+  <!-- ==================== *ngFor ==================== -->
+  <div class="demo-section">
+    <h2>*ngFor</h2>
+
+    <!-- базовый *ngFor -->
+    <div class="stats-grid">
+      <div *ngFor="let s of stats" class="stat-card">
         <span class="stat-card__value">{{ s.value }}</span>
         <span class="stat-card__label">{{ s.label }}</span>
       </div>
-    }
+    </div>
+
+    <!-- *ngFor с index, first, last, even, odd -->
+    <ul class="notification-list">
+      <li
+        *ngFor="let n of notifications; index as i; first as isFirst; last as isLast; even as isEven; odd as isOdd; trackBy: trackById"
+        [class.notification--even]="isEven"
+        [class.notification--odd]="isOdd"
+      >
+        <span class="badge">#{{ i + 1 }}</span>
+        <span *ngIf="isFirst" class="tag tag--first">Первый</span>
+        <span *ngIf="isLast" class="tag tag--last">Последний</span>
+        {{ n.message }}
+      </li>
+    </ul>
+
+    <!-- *ngFor с пустым массивом — показываем заглушку через *ngIf -->
+    <ng-container *ngIf="emptyList.length > 0; else emptyTpl">
+      <div *ngFor="let item of emptyList">{{ item }}</div>
+    </ng-container>
+    <ng-template #emptyTpl>
+      <p class="empty-state">Список пуст</p>
+    </ng-template>
+
+    <!-- вложенный *ngFor -->
+    <div class="nested-grid">
+      <ng-container *ngFor="let row of [[1,2,3],[4,5,6],[7,8,9]]">
+        <div class="nested-row">
+          <span *ngFor="let cell of row" class="nested-cell">{{ cell }}</span>
+        </div>
+      </ng-container>
+    </div>
   </div>
 
-  <div class="info-box">
-    <h3>Почему SSR без кеша?</h3>
-    <p>
-      Dashboard отображает актуальные данные, которые меняются при каждом
-      запросе (например, статистика из базы данных). Кеширование здесь недопустимо,
-      поэтому <code>revalidate: null</code> отключает ISR полностью.
-    </p>
-    <p>
-      Время генерации выше обновляется при каждом обновлении страницы.
-    </p>
+  <!-- ==================== [ngSwitch] + *ngSwitchCase + *ngSwitchDefault ==================== -->
+  <div class="demo-section">
+    <h2>[ngSwitch] / *ngSwitchCase / *ngSwitchDefault</h2>
+
+    <div class="controls">
+      <button
+        *ngFor="let role of roles"
+        (click)="setRole(role)"
+        [class.active]="currentRole === role"
+      >{{ role }}</button>
+    </div>
+
+    <div [ngSwitch]="currentRole" class="role-panel">
+      <div *ngSwitchCase="'admin'" class="alert alert--success">
+        <strong>Admin:</strong> полный доступ — управление пользователями, настройки, деплой
+      </div>
+      <div *ngSwitchCase="'editor'" class="alert alert--info">
+        <strong>Editor:</strong> создание и редактирование контента
+      </div>
+      <div *ngSwitchCase="'viewer'" class="alert alert--info">
+        <strong>Viewer:</strong> только просмотр
+      </div>
+      <div *ngSwitchDefault class="alert alert--warning">
+        <strong>Guest:</strong> ограниченный доступ
+      </div>
+    </div>
+
+    <!-- [ngSwitch] с ng-template -->
+    <div [ngSwitch]="currentRole">
+      <ng-template *ngSwitchCase="'admin'" [ngTemplateOutlet]="adminBadge"></ng-template>
+      <ng-template *ngSwitchCase="'editor'" [ngTemplateOutlet]="editorBadge"></ng-template>
+      <ng-template *ngSwitchDefault [ngTemplateOutlet]="defaultBadge"></ng-template>
+    </div>
+
+    <ng-template #adminBadge><span class="badge badge--admin">ADMIN</span></ng-template>
+    <ng-template #editorBadge><span class="badge badge--editor">EDITOR</span></ng-template>
+    <ng-template #defaultBadge><span class="badge badge--default">{{ currentRole | uppercase }}</span></ng-template>
+  </div>
+
+  <!-- ==================== ng-container ==================== -->
+  <div class="demo-section">
+    <h2>ng-container (группировка без лишнего элемента)</h2>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>#</th><th>Сообщение</th><th>Тип</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let n of notifications; index as i">
+          <tr *ngIf="n.type !== 'error'">
+            <td>{{ i + 1 }}</td>
+            <td>{{ n.message }}</td>
+            <td>{{ n.type }}</td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
   </div>
 </section>
