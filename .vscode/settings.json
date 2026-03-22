@@ -2,7 +2,7 @@
   "angularSchematics.packageName": ["@ingos/core", "@angular/core"],
 
   "[html]": {
-    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
     "editor.tabSize": 2
   },
 
