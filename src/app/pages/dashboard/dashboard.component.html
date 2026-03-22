@@ -13,9 +13,11 @@
     </div>
 
     <!-- *ngIf с else-шаблоном -->
-    <div *ngIf="isLoggedIn; else guestBlock" class="alert alert--info">
-      Добро пожаловать в систему!
-    </div>
+    <ng-container *ngIf="isLoggedIn; else guestBlock">
+      <div class="alert alert--info">
+        Добро пожаловать в систему!
+      </div>
+    </ng-container>
     <ng-template #guestBlock>
       <div class="alert alert--warning">Вы не авторизованы. Пожалуйста, войдите.</div>
     </ng-template>

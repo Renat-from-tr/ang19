@@ -1,3 +1,14 @@
 {
   "angularSchematics.packageName": ["@ingos/core", "@angular/core"],
+
+  "[html]": {
+    "editor.defaultFormatter": "vscode.html-language-features",
+    "editor.tabSize": 2
+  },
+
+  "html.format.wrapLineLength": 80,
+  "html.format.wrapAttributes": "auto",
+  "html.format.indentInnerHtml": false,
+  "html.format.preserveNewLines": true,
+  "html.format.endWithNewline": false
 }
